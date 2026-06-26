@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Classy, cool-toned Periwinkle and White color definitions */
+  --color-brand-amethyst: #7D8FFA;     /* Core classy periwinkle */
+  --color-brand-purple-dark: #5844B3;  /* Sophisticated rich dark purple for microphone and elements */
+  --color-brand-plum: #2E386E;         /* Deep slate-periwinkle for solid headings */
+  --color-brand-petal: #F5F7FF;        /* Pure white base with soft periwinkle snowflake tint */
+  --color-brand-mauve: #E3E7FC;        /* Soft periwinkle borders and highlights */
+  --color-brand-dusty: #8C99CE;        /* Muted periwinkle-ash grey */
+  --color-brand-emerald: #4C9B73;      /* Sophisticated cool emerald green */
+  --color-brand-amber: #CCA639;        /* Sophisticated light brass/gold warning weight */
+  --color-brand-coral: #DF5770;        /* Cool crimson-coral emergency indication */
+}
+
+/* Base custom styles to enhance high-end design feel */
+body, button, input, select, textarea {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-petal);
+  font-weight: 300; /* Set default text density to elegant and thinner */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 300; /* Set sophisticated thin heading style */
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Splash Screen Animations */
+@keyframes globe-pulse {
+  0% {
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.98);
+  }
+}
+
+@keyframes stem-grow {
+  0%, 20% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  50%, 100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes leaf-spritz-left {
+  0%, 45% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  70%, 100% {
+    transform: scale(1) rotate(-42deg);
+    opacity: 1;
+  }
+}
+
+@keyframes leaf-spritz-right {
+  0%, 45% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  70%, 100% {
+    transform: scale(1) rotate(42deg);
+    opacity: 1;
+  }
+}
+
+.animate-globe-pulse {
+  animation: globe-pulse 15s infinite linear;
+}
+
+.animate-stem-grow {
+  animation: stem-grow 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: bottom center;
+}
+
+.animate-leaf-left {
+  animation: leaf-spritz-left 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: bottom right;
+}
+
+.animate-leaf-right {
+  animation: leaf-spritz-right 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: bottom left;
+}
+
+/* Elegant 5-directional water spritzing bubble animations representing Quelle (Spring of life Vibe) */
+@keyframes spritz-up {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    transform: translateY(-26px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes spritz-left-inner {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-6px, -8px) scale(1);
+  }
+  100% {
+    transform: translate(-18px, -24px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes spritz-left-outer {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-10px, -6px) scale(1);
+  }
+  100% {
+    transform: translate(-28px, -16px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes spritz-right-inner {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(6px, -8px) scale(1);
+  }
+  100% {
+    transform: translate(18px, -24px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes spritz-right-outer {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(10px, -6px) scale(1);
+  }
+  100% {
+    transform: translate(28px, -16px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes initial-globe-entry {
+  0% {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-spritz-up {
+  animation: spritz-up 2.2s infinite ease-out;
+  transform-origin: 50% 29%;
+}
+
+.animate-spritz-left-inner {
+  animation: spritz-left-inner 2.2s infinite ease-out;
+  transform-origin: 35% 40%;
+}
+
+.animate-spritz-left-outer {
+  animation: spritz-left-outer 2.2s infinite ease-out;
+  transform-origin: 23% 46%;
+}
+
+.animate-spritz-right-inner {
+  animation: spritz-right-inner 2.2s infinite ease-out;
+  transform-origin: 65% 40%;
+}
+
+.animate-spritz-right-outer {
+  animation: spritz-right-outer 2.2s infinite ease-out;
+  transform-origin: 77% 46%;
+}
+
+.animate-globe-entry {
+  animation: initial-globe-entry 1.3s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+}
+
+/* Splash cinematic camera zooming transition into the viewport application */
+.splash-exit-zoom {
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease-in-out;
+  transform: scale(3.5) !important;
+  opacity: 0 !important;
+  filter: blur(6px);
+}
+

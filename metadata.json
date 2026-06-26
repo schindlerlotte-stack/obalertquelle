@@ -1,0 +1,11 @@
+{
+  "name": "Maternal Symptom Decision-Support Tool",
+  "description": "A pregnancy-related symptom decision-support tool for community health workers, mapping patient-described symptoms to standard WHO obstetric danger signs.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
